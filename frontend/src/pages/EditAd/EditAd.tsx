@@ -1,3 +1,8 @@
 export default function EditAd() {
-	return <div>EditAd</div>;
+	return (
+		<div>
+			<div>EditAd</div>
+			<div>EditAd</div>
+		</div>
+	);
 }

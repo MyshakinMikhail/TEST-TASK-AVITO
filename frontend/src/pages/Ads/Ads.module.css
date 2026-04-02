@@ -1,0 +1,50 @@
+.container {
+	display: flex;
+	flex-direction: column;
+	gap: 15px;
+
+	background-color: var(--bg);
+	padding: 30px;
+}
+
+.textHeader {
+	color: var(--text-h);
+	font-weight: 500;
+}
+
+.text {
+	color: var(--text);
+}
+
+.content {
+	display: flex;
+	gap: 15px;
+}
+
+.search {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 15px;
+
+	border-radius: 8px;
+	background-color: white;
+	padding: 15px;
+}
+
+.filters {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+
+	border-radius: 8px;
+
+	padding: 4px;
+	background-color: var(--bg);
+}
+
+.pagination {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}

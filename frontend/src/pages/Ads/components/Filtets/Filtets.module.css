@@ -1,0 +1,51 @@
+.container {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+
+	max-width: 290px;
+	width: 100%;
+	font-size: medium;
+}
+
+.filters {
+	display: flex;
+	flex-direction: column;
+	border-radius: 8px;
+	width: 100%;
+
+	box-sizing: border-box;
+
+	padding: 20px;
+	background-color: white;
+}
+
+.header {
+	width: 100%;
+	text-align: left;
+}
+
+.checkboxes {
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-start;
+	gap: 5px;
+}
+
+.needProcessing {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 15px;
+}
+
+.needProcessingText {
+	font-size: 15px;
+	font-weight: 500;
+	line-height: 1.2;
+}
+
+.button {
+	color: var(--text);
+	font-size: 16px;
+}
