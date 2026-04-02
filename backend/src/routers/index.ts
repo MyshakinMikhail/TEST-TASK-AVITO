@@ -3,6 +3,6 @@ import AdsRouter from "./AdsRoutes";
 
 const router = Router();
 
-router.use("ads", AdsRouter);
+router.use("/items", AdsRouter);
 
 export default router;
