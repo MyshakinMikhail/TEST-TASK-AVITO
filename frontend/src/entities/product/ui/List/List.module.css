@@ -4,6 +4,13 @@
 	gap: 15px;
 }
 
+.kanban {
+	display: flex;
+	flex-direction: column;
+	gap: 15px;
+	width: 100%;
+}
+
 @media (max-width: 1500px) {
 	.list {
 		grid-template-columns: repeat(4, 1fr);

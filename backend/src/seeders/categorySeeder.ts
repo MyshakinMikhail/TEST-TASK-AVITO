@@ -8,7 +8,7 @@ export const seedCategories = async () => {
 		},
 		{
 			name: "Недвижимость",
-			slug: "real-estate",
+			slug: "real_estate",
 		},
 		{
 			name: "Электроника",

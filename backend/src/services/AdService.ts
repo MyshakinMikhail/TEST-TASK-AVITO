@@ -8,7 +8,7 @@ type paramsType = {
 	limit?: number; // +
 	skip?: number; // +
 	categories?: string; // +
-	needsRevision?: boolean; // +
+	needsRevision?: string; // +
 	sortColumn?: "title" | "createdAt"; // +
 	sortDirection?: "ASC" | "DESC"; // +
 };
@@ -17,12 +17,12 @@ export const AdService = {
 	getAds: async (query: paramsType) => {
 		const {
 			q,
-			limit = 10000,
+			limit = 20,
 			skip = 0,
 			needsRevision,
 			categories,
 			sortColumn = "title",
-			sortDirection = "ASC",
+			sortDirection = "DESC",
 		} = query;
 
 		const where: any = {};
@@ -32,16 +32,18 @@ export const AdService = {
 		}
 
 		if (categories) {
-			const categoryArray = categories.split(",");
-			where.categorySlug = { [Op.in]: categoryArray };
+			const categorySlugs = categories.split(",");
+			const allCategories = await Category.findAll({
+				where: { slug: { [Op.in]: categorySlugs } },
+			});
+			const categoryIds = allCategories.map(c => c.id);
+			where.categoryId = { [Op.in]: categoryIds };
 		}
 
 		const order: OrderItem[] = [[sortColumn, sortDirection]];
 
 		let { rows, count } = await Ad.findAndCountAll({
 			where,
-			limit: Number(limit),
-			offset: Number(skip),
 			include: [
 				{
 					model: Category,
@@ -52,11 +54,16 @@ export const AdService = {
 			order,
 		});
 
-		if (needsRevision) rows = rows.filter(ad => isAdNeedRevision(ad));
+		if (needsRevision === "true") {
+			rows = rows.filter(ad => isAdNeedRevision(ad));
+			count = rows.length;
+		}
 
-		const items = rows.map((ad: AdAttributes) => ({
+		const paginatedRows = rows.slice(Number(skip), Number(skip) + Number(limit));
+
+		const items = paginatedRows.map((ad: AdAttributes) => ({
 			id: ad.id,
-			category: ad.category?.slug,
+			category: ad.category,
 			title: ad.title,
 			price: ad.price,
 			needsRevision: isAdNeedRevision(ad),

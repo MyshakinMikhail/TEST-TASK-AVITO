@@ -1,19 +1,29 @@
-.card {
+.listCard {
 	display: flex;
 	flex-direction: column;
 	font-size: medium;
 	max-width: 300px;
 }
 
+.kanbanCard {
+	display: flex;
+	font-size: medium;
+}
+
 .image {
 	background-color: #fafafa;
+	max-width: 300px;
+	max-height: 240px;
 	position: relative;
 	border-radius: 10px;
-	width: 100%;
 	display: block;
 }
 
-.categoryName {
+.categoryNameKanban {
+	color: var(--text);
+}
+
+.categoryNameList {
 	position: absolute;
 	bottom: -12px;
 	left: 10px;

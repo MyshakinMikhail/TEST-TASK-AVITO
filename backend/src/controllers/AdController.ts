@@ -6,6 +6,6 @@ export const AdController = {
 		// const { q, limit, skip, needsRevision, sortColumn, sortDirection } = req.query;
 
 		const ads = await AdService.getAds(req.query);
-		res.status(200).json({ ads: ads, message: "Успешное получение объявлений" });
+		res.status(200).json({ ads, message: "Успешное получение объявлений" });
 	},
 };

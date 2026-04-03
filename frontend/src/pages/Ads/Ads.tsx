@@ -2,8 +2,8 @@ import { AppstoreOutlined, BarsOutlined } from "@ant-design/icons";
 import { Input, Pagination, Segmented, Select } from "antd";
 import { useEffect, useState } from "react";
 import { AdsList } from "../../entities/product/ui";
+import api from "../../shared/api/axios";
 import { getDeclension } from "../../shared/lib";
-import { mockAds } from "../../shared/mocks";
 import type { Ad, CategorySlugs } from "../../shared/types";
 import classes from "./Ads.module.css";
 import { Filtets } from "./components";
@@ -16,19 +16,36 @@ export type FiltersType = {
 const { Search } = Input;
 
 export default function Ads() {
-	const [ads, setAds] = useState<Ad[]>(mockAds);
+	const [ads, setAds] = useState<Ad[]>([]);
 	const [searchContent, setSearchContent] = useState<string>("");
 	const [viewMode, setViewMode] = useState<string>("List");
-	const [sortMode, setSortMode] = useState<string>("newest");
+	const [sortMode, setSortMode] = useState<string>("title");
 	const [filters, setFilters] = useState<FiltersType>({ categories: [] });
-	const pageLimit = 10;
+	const [total, setTotal] = useState<number>(20);
+	const limit = 10;
 	const [currPage, setCurrPage] = useState<number>(1);
+	const [isNeedRevision, setIsNeedRevision] = useState<boolean>(false);
 
 	useEffect(() => {
-		const start = (currPage - 1) * pageLimit;
-		const end = currPage * pageLimit;
-		setAds(mockAds.slice(start, end));
-	}, [currPage, pageLimit]);
+		const fetchAds = async () => {
+			const response = await api.get("/items", {
+				params: {
+					q: searchContent,
+					limit: limit,
+					skip: (currPage - 1) * limit,
+					categories: filters.categories.join(","),
+					needsRevision: isNeedRevision,
+					sortColumn: sortMode,
+					sortDirection: "ASC", // нигде не меняем по тз
+				},
+			});
+			console.log("response ", response.data.ads);
+
+			setAds(response.data.ads.items);
+			setTotal(response.data.ads.total);
+		};
+		fetchAds();
+	}, [searchContent, sortMode, filters, currPage, isNeedRevision]);
 
 	return (
 		<div className={classes.container}>
@@ -62,11 +79,11 @@ export default function Ads() {
 						onChange={value => setSortMode(value)}
 						options={[
 							{
-								value: "newest",
+								value: "createdAt",
 								label: "По новизне (сначала новые)",
 							},
 							{
-								value: "name-asc",
+								value: "title",
 								label: "По названию (Я-А)",
 							},
 						]}
@@ -74,15 +91,22 @@ export default function Ads() {
 				</div>
 			</div>
 			<div className={classes.content}>
-				<Filtets filters={filters} setFilters={setFilters} />
-				<AdsList ads={ads} />
+				<Filtets
+					filters={filters}
+					setFilters={setFilters}
+					isNeedRevision={isNeedRevision}
+					setIsNeedRevision={setIsNeedRevision}
+					setCurrPage={setCurrPage}
+				/>
+				<AdsList ads={ads} viewMode={viewMode} />
 			</div>
 			<div className={classes.pagination}>
 				<Pagination
 					current={currPage}
 					align="center"
 					size="large"
-					total={60}
+					total={total}
+					defaultPageSize={limit}
 					showSizeChanger={false}
 					onChange={value => setCurrPage(value)}
 				/>

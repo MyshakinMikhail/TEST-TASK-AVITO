@@ -17,7 +17,7 @@ export function isAdNeedRevision(item: AdAttributes): boolean {
 			);
 		}
 
-		case "real-estate": {
+		case "real_estate": {
 			const p = params as RealEstateItemParams;
 			return !("type" in p) || !("address" in p) || !("area" in p) || !("floor" in p);
 		}

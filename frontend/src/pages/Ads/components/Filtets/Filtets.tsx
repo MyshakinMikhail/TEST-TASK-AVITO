@@ -6,9 +6,18 @@ import classes from "./Filtets.module.css";
 type Props = {
 	filters: FiltersType;
 	setFilters: Dispatch<SetStateAction<FiltersType>>;
+	isNeedRevision: boolean;
+	setIsNeedRevision: Dispatch<SetStateAction<boolean>>;
+	setCurrPage: Dispatch<SetStateAction<number>>;
 };
 
-export default function Filtets({ filters, setFilters }: Props) {
+export default function Filtets({
+	filters,
+	setFilters,
+	isNeedRevision,
+	setIsNeedRevision,
+	setCurrPage,
+}: Props) {
 	const items: CollapseProps["items"] = [
 		{
 			key: "1",
@@ -29,6 +38,8 @@ export default function Filtets({ filters, setFilters }: Props) {
 									categories: prev.categories.filter(c => c !== "auto"),
 								}));
 							}
+							setCurrPage(1);
+							console.log(filters);
 						}}
 					>
 						Авто
@@ -47,6 +58,7 @@ export default function Filtets({ filters, setFilters }: Props) {
 									categories: prev.categories.filter(c => c !== "electronics"),
 								}));
 							}
+							setCurrPage(1);
 						}}
 					>
 						Электроника
@@ -65,6 +77,7 @@ export default function Filtets({ filters, setFilters }: Props) {
 									categories: prev.categories.filter(c => c !== "real_estate"),
 								}));
 							}
+							setCurrPage(1);
 						}}
 					>
 						Недвижимость
@@ -82,11 +95,24 @@ export default function Filtets({ filters, setFilters }: Props) {
 				<Divider />
 				<div className={classes.needProcessing}>
 					<div className={classes.needProcessingText}>Только требующие доработок</div>
-					<Switch />
+					<Switch
+						value={isNeedRevision}
+						onChange={value => {
+							setIsNeedRevision(value);
+							setCurrPage(1);
+						}}
+					/>
 				</div>
 			</div>
 
-			<Button size="large">
+			<Button
+				size="large"
+				onClick={() => {
+					setFilters({ categories: [] });
+					setIsNeedRevision(false);
+					setCurrPage(1);
+				}}
+			>
 				<div className={classes.button}>Сбросить фильтры</div>
 			</Button>
 		</div>

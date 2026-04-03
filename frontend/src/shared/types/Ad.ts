@@ -4,7 +4,8 @@ export type Ad = {
 	id: number;
 	category: Category;
 	title: string;
-	description?: string;
+	needsRevision?: boolean;
+	description: string;
 	price: number;
 	params: AutoItemParams | RealEstateItemParams | ElectronicsItemParams;
 };
