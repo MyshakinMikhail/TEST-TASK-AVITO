@@ -23,6 +23,7 @@ export default function Ads() {
 	const [filters, setFilters] = useState<FiltersType>({ categories: [] });
 	const [total, setTotal] = useState<number>(20);
 	const limit = 10;
+	const [sortDirection, setSortDirection] = useState<string>("ASC");
 	const [currPage, setCurrPage] = useState<number>(1);
 	const [isNeedRevision, setIsNeedRevision] = useState<boolean>(false);
 
@@ -36,7 +37,7 @@ export default function Ads() {
 					categories: filters.categories.join(","),
 					needsRevision: isNeedRevision,
 					sortColumn: sortMode,
-					sortDirection: "ASC", // нигде не меняем по тз
+					sortDirection: sortDirection, // нигде не меняем по тз
 				},
 			});
 			console.log("response ", response.data.ads);
@@ -45,7 +46,7 @@ export default function Ads() {
 			setTotal(response.data.ads.total);
 		};
 		fetchAds();
-	}, [searchContent, sortMode, filters, currPage, isNeedRevision]);
+	}, [searchContent, sortMode, filters, currPage, isNeedRevision, sortDirection]);
 
 	return (
 		<div className={classes.container}>
@@ -68,24 +69,26 @@ export default function Ads() {
 					value={viewMode}
 					onChange={value => setViewMode(value)}
 					options={[
-						{ value: "List", icon: <BarsOutlined /> },
-						{ value: "Kanban", icon: <AppstoreOutlined /> },
+						{ value: "List", icon: <AppstoreOutlined /> },
+						{ value: "Kanban", icon: <BarsOutlined /> },
 					]}
 				/>
 
 				<div className={classes.filters}>
 					<Select
-						value={sortMode}
-						onChange={value => setSortMode(value)}
+						value={`${sortMode}_${sortDirection}`}
+						onChange={value => {
+							const [newSortMode, newSortDirection] = value.split("_");
+							setSortMode(newSortMode);
+							setSortDirection(newSortDirection);
+						}}
 						options={[
-							{
-								value: "createdAt",
-								label: "По новизне (сначала новые)",
-							},
-							{
-								value: "title",
-								label: "По названию (Я-А)",
-							},
+							{ value: "createdAt_DESC", label: "По новизне (сначала новые)" },
+							{ value: "createdAt_ASC", label: "По новизне (сначала старые)" },
+							{ value: "title_ASC", label: "По названию (А-Я)" },
+							{ value: "title_DESC", label: "По названию (Я-А)" },
+							{ value: "price_ASC", label: "По цене (сначала дешевые)" },
+							{ value: "price_DESC", label: "По цене (сначала дорогие)" },
 						]}
 					/>
 				</div>
