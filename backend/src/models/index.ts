@@ -8,6 +8,7 @@ Category.hasMany(Ad, {
 
 Ad.belongsTo(Category, {
 	foreignKey: "categoryId",
+	as: "category",
 });
 
 export { Ad, Category };

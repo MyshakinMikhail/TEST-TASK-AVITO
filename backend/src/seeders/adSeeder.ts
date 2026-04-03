@@ -1,12 +1,12 @@
 import Ad from "../models/Ad";
 
+// каждой по 6, всего 18
 export const seedAds = async () => {
 	await Ad.bulkCreate([
-		// ===================== 🚗 AUTO =====================
 		{
 			categoryId: 1,
 			title: "BMW X5",
-			description: "Отличное состояние",
+			description: "Отличное состояние, полный привод",
 			price: 15000,
 			params: {
 				brand: "BMW",
@@ -20,11 +20,11 @@ export const seedAds = async () => {
 		{
 			categoryId: 1,
 			title: "Audi A4",
-			description: "Без ДТП",
+			description: "Без ДТП, ухоженный салон",
 			price: 12000,
 			params: {
 				brand: "Audi",
-				model: "A4",
+				model: undefined,
 				yearOfManufacture: 2014,
 				transmission: "manual",
 				mileage: 150000,
@@ -34,12 +34,12 @@ export const seedAds = async () => {
 		{
 			categoryId: 1,
 			title: "Mercedes C200",
-			description: "Комфортный седан",
+			description: "Состояние хорошее, без вложений",
 			price: 17000,
 			params: {
 				brand: "Mercedes",
 				model: "C200",
-				yearOfManufacture: 2017,
+				yearOfManufacture: undefined,
 				transmission: "automatic",
 				mileage: 90000,
 				enginePower: 184,
@@ -48,24 +48,24 @@ export const seedAds = async () => {
 		{
 			categoryId: 1,
 			title: "Toyota Corolla",
-			description: "Надёжный авто",
+			description: "Надёжный авто, экономичный расход",
 			price: 9000,
 			params: {
 				brand: "Toyota",
 				model: "Corolla",
 				yearOfManufacture: 2012,
 				transmission: "manual",
-				mileage: 200000,
+				mileage: undefined,
 				enginePower: 132,
 			},
 		},
 		{
 			categoryId: 1,
 			title: "Volkswagen Golf",
-			description: "Экономичный",
+			description: "Экономичный, поддержаный",
 			price: 8000,
 			params: {
-				brand: "Volkswagen",
+				brand: undefined,
 				model: "Golf",
 				yearOfManufacture: 2013,
 				transmission: "manual",
@@ -73,12 +73,25 @@ export const seedAds = async () => {
 				enginePower: 140,
 			},
 		},
+		{
+			categoryId: 1,
+			title: "Ford Focus",
+			description: "Хорошее состояние, для города",
+			price: 9500,
+			params: {
+				brand: "Ford",
+				model: "Focus",
+				yearOfManufacture: 2016,
+				transmission: "manual",
+				mileage: 130000,
+				enginePower: undefined,
+			},
+		},
 
-		// ===================== 🏠 REAL ESTATE =====================
 		{
 			categoryId: 2,
 			title: "Квартира в центре Тираны",
-			description: "Отличный район",
+			description: "Отличный район, рядом магазины",
 			price: 85000,
 			params: {
 				type: "flat",
@@ -90,21 +103,22 @@ export const seedAds = async () => {
 		{
 			categoryId: 2,
 			title: "Дом с участком",
-			description: "Тихое место",
+			description: "Тихое место, большой участок",
 			price: 120000,
 			params: {
 				type: "house",
-				address: "Suburb Tirana",
+				address: undefined,
 				area: 120,
+				floor: undefined,
 			},
 		},
 		{
 			categoryId: 2,
 			title: "Комната в квартире",
-			description: "Для студента",
+			description: "Для студента, светлая и уютная",
 			price: 20000,
 			params: {
-				type: "room",
+				type: undefined,
 				address: "Near University",
 				area: 20,
 				floor: 2,
@@ -113,50 +127,62 @@ export const seedAds = async () => {
 		{
 			categoryId: 2,
 			title: "Новая квартира",
-			description: "Новостройка",
+			description: "Новостройка, современный ремонт",
 			price: 95000,
 			params: {
 				type: "flat",
 				address: "New District",
-				area: 70,
+				area: undefined,
 				floor: 5,
 			},
 		},
 		{
 			categoryId: 2,
 			title: "Дом за городом",
-			description: "Просторный дом",
+			description: "Просторный дом, с садом",
 			price: 140000,
 			params: {
 				type: "house",
 				address: "Outside Tirana",
 				area: 150,
+				floor: undefined,
+			},
+		},
+		{
+			categoryId: 2,
+			title: "Студия в центре",
+			description: "Уютная студия, рядом кафе",
+			price: 50000,
+			params: {
+				type: "flat",
+				address: undefined,
+				area: 35,
+				floor: 1,
 			},
 		},
 
-		// ===================== 💻 ELECTRONICS =====================
 		{
 			categoryId: 3,
 			title: "iPhone 13",
-			description: "Почти новый",
+			description: "Почти новый, без царапин",
 			price: 700,
 			params: {
 				type: "phone",
 				brand: "Apple",
 				model: "iPhone 13",
-				condition: "used",
+				condition: undefined,
 				color: "black",
 			},
 		},
 		{
 			categoryId: 3,
 			title: "Samsung Galaxy S21",
-			description: "Отличное состояние",
+			description: "Рабочий, с зарядным устройством",
 			price: 500,
 			params: {
 				type: "phone",
 				brand: "Samsung",
-				model: "S21",
+				model: undefined,
 				condition: "used",
 				color: "white",
 			},
@@ -164,25 +190,25 @@ export const seedAds = async () => {
 		{
 			categoryId: 3,
 			title: "MacBook Pro",
-			description: "Для работы",
+			description: "Для работы, в отличном состоянии",
 			price: 1500,
 			params: {
 				type: "laptop",
 				brand: "Apple",
 				model: "MacBook Pro",
 				condition: "new",
-				color: "gray",
+				color: undefined,
 			},
 		},
 		{
 			categoryId: 3,
 			title: "Dell XPS 13",
-			description: "Ультрабук",
+			description: "Ультрабук, легкий и компактный",
 			price: 1100,
 			params: {
 				type: "laptop",
 				brand: "Dell",
-				model: "XPS 13",
+				model: undefined,
 				condition: "used",
 				color: "silver",
 			},
@@ -190,17 +216,30 @@ export const seedAds = async () => {
 		{
 			categoryId: 3,
 			title: "Наушники Sony",
-			description: "Шумоподавление",
+			description: "Шумоподавление, почти новые",
 			price: 200,
 			params: {
 				type: "misc",
 				brand: "Sony",
 				model: "WH-1000XM4",
 				condition: "new",
-				color: "black",
+				color: undefined,
+			},
+		},
+		{
+			categoryId: 3,
+			title: "iPad Pro",
+			description: "Новое устройство, в упаковке",
+			price: 800,
+			params: {
+				type: "misc",
+				brand: "Apple",
+				model: "iPad Pro",
+				condition: "new",
+				color: "gray",
 			},
 		},
 	]);
 
-	console.log("✅ Ads seeded");
+	console.log("✅ Ads seeded with complete descriptions");
 };

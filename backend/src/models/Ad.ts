@@ -1,14 +1,16 @@
 import { DataTypes, Model, Optional } from "sequelize";
 import type { AutoItemParams, ElectronicsItemParams, RealEstateItemParams } from "../types";
 import sequelize from "./../db/sequelize";
+import { CategoryAttributes } from "./Category";
 
 export interface AdAttributes {
 	id: number;
 	categoryId: number;
 	title: string;
-	description?: string;
+	description: string;
 	price: number;
 	params: AutoItemParams | RealEstateItemParams | ElectronicsItemParams;
+	category?: CategoryAttributes;
 }
 
 type AdCreationAttributes = Optional<AdAttributes, "id">;
@@ -17,9 +19,11 @@ class Ad extends Model<AdAttributes, AdCreationAttributes> implements AdAttribut
 	declare id: number;
 	declare categoryId: number;
 	declare title: string;
-	declare description?: string;
+	declare description: string;
 	declare price: number;
 	declare params: AutoItemParams | RealEstateItemParams | ElectronicsItemParams;
+
+	declare category: CategoryAttributes;
 }
 
 Ad.init(

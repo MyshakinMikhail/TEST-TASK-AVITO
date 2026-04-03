@@ -1,10 +1,10 @@
 import cors from "cors";
 import dotenv from "dotenv";
 import express from "express";
+import { connectDB } from "./db";
 import "./models";
 import router from "./routers";
 import seeders from "./seeders";
-import { connectDB } from "./db";
 
 dotenv.config();
 const PORT = process.env.SERVER_PORT || 3001;
