@@ -7,7 +7,7 @@ export interface AdAttributes {
 	id: number;
 	categoryId: number;
 	title: string;
-	description: string;
+	description?: string;
 	price: number;
 	params: AutoItemParams | RealEstateItemParams | ElectronicsItemParams;
 	category?: CategoryAttributes;

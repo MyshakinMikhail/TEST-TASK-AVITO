@@ -1,5 +1,7 @@
 import { Button, Checkbox, Collapse, Divider, Switch, type CollapseProps } from "antd";
-import type { Dispatch, SetStateAction } from "react";
+import { useEffect, useState, type Dispatch, type SetStateAction } from "react";
+import { fetchAllCategories } from "../../../../entities/categories/api";
+import type { Category } from "../../../../shared/types";
 import type { FiltersType } from "../../Ads";
 import classes from "./Filtets.module.css";
 
@@ -18,70 +20,48 @@ export default function Filtets({
 	setIsNeedRevision,
 	setCurrPage,
 }: Props) {
+	const [categories, setCategories] = useState<Category[] | null>([]);
+
+	useEffect(() => {
+		const fetchCategories = async () => {
+			const categories = await fetchAllCategories();
+			setCategories(categories);
+		};
+
+		fetchCategories();
+	}, []);
+
 	const items: CollapseProps["items"] = [
 		{
 			key: "1",
 			label: "Категории",
 			children: (
 				<div className={classes.checkboxes}>
-					<Checkbox
-						checked={filters.categories?.includes("auto")}
-						onChange={e => {
-							if (e.target.checked) {
-								setFilters(prev => ({
-									...prev,
-									categories: [...prev.categories, "auto"],
-								}));
-							} else {
-								setFilters(prev => ({
-									...prev,
-									categories: prev.categories.filter(c => c !== "auto"),
-								}));
-							}
-							setCurrPage(1);
-							console.log(filters);
-						}}
-					>
-						Авто
-					</Checkbox>
-					<Checkbox
-						checked={filters.categories?.includes("electronics")}
-						onChange={e => {
-							if (e.target.checked) {
-								setFilters(prev => ({
-									...prev,
-									categories: [...prev.categories, "electronics"],
-								}));
-							} else {
-								setFilters(prev => ({
-									...prev,
-									categories: prev.categories.filter(c => c !== "electronics"),
-								}));
-							}
-							setCurrPage(1);
-						}}
-					>
-						Электроника
-					</Checkbox>
-					<Checkbox
-						checked={filters.categories?.includes("real_estate")}
-						onChange={e => {
-							if (e.target.checked) {
-								setFilters(prev => ({
-									...prev,
-									categories: [...prev.categories, "real_estate"],
-								}));
-							} else {
-								setFilters(prev => ({
-									...prev,
-									categories: prev.categories.filter(c => c !== "real_estate"),
-								}));
-							}
-							setCurrPage(1);
-						}}
-					>
-						Недвижимость
-					</Checkbox>
+					{categories?.map(category => (
+						<Checkbox
+							key={category.id}
+							checked={filters.categories?.includes(category.slug)}
+							onChange={e => {
+								if (e.target.checked) {
+									setFilters(prev => ({
+										...prev,
+										categories: [...prev.categories, category.slug],
+									}));
+								} else {
+									setFilters(prev => ({
+										...prev,
+										categories: prev.categories.filter(
+											c => c !== category.slug
+										),
+									}));
+								}
+								setCurrPage(1);
+								console.log(filters);
+							}}
+						>
+							{category.name}
+						</Checkbox>
+					))}
 				</div>
 			),
 		},

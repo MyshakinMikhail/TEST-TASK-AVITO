@@ -9,10 +9,16 @@ type Props = {
 
 export default function AdsList({ ads, viewMode }: Props) {
 	return (
-		<div className={viewMode === "List" ? classes.list : classes.kanban}>
-			{ads.map(ad => (
-				<AdCard key={ad.id} ad={ad} viewMode={viewMode}/>
-			))}
-		</div>
+		<>
+			{ads.length === 0 ? (
+				<div className={classes.noElements}>У вас нет выставленных товаров</div>
+			) : (
+				<div className={viewMode === "List" ? classes.list : classes.kanban}>
+					{ads.map(ad => (
+						<AdCard key={ad.id} ad={ad} viewMode={viewMode} />
+					))}
+				</div>
+			)}
+		</>
 	);
 }

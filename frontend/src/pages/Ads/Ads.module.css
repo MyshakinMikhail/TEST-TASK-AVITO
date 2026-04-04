@@ -1,12 +1,11 @@
 .container {
 	min-height: 100vh;
-
 	display: flex;
 	flex-direction: column;
 	gap: 15px;
-
 	background-color: var(--bg);
 	padding: 30px;
+	overflow-x: hidden;
 }
 
 .textHeader {
@@ -21,6 +20,7 @@
 .content {
 	display: flex;
 	gap: 15px;
+	width: 100%;
 }
 
 .search {
@@ -45,8 +45,16 @@
 	background-color: var(--bg);
 }
 
+.items {
+	display: flex;
+	width: 100%;
+	flex-direction: column;
+	gap: 20px;
+}
+
 .pagination {
 	display: flex;
-	justify-content: center;
-	align-items: center;
+	justify-content: flex-start;
+	align-items: flex-end;
+	padding-bottom: 20px;
 }

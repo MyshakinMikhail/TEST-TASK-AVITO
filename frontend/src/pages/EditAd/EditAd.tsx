@@ -3,6 +3,7 @@ import { BulbOutlined } from "@ant-design/icons";
 import { Button, Divider, Input, Select } from "antd";
 import { useEffect, useState } from "react";
 import { useLocation, useParams } from "react-router-dom";
+import { fetchAllCategories } from "../../entities/categories/api";
 import { api } from "../../shared/api";
 import type {
 	Ad,
@@ -16,7 +17,7 @@ import { RenderParams } from "./components";
 
 export type FormType = {
 	title: string;
-	description: string;
+	description: string | undefined;
 	price: number;
 	category: Category;
 	params: AutoItemParams | RealEstateItemParams | ElectronicsItemParams;
@@ -36,10 +37,8 @@ export default function EditAd() {
 		const fetchData = async () => {
 			try {
 				let adData: Ad;
-				let categoriesData;
 
-				const categoriesResponse = await api.get("/categories");
-				categoriesData = categoriesResponse.data.categories;
+				const categories = await fetchAllCategories();
 
 				if (location.state?.ad) {
 					adData = location.state.ad;
@@ -56,7 +55,7 @@ export default function EditAd() {
 					category: adData.category,
 					params: adData.params,
 				});
-				setAllCategories(categoriesData);
+				setAllCategories(categories);
 			} catch (error) {
 				console.error("Ошибка получения продукта с бэкенда:", error);
 			}

@@ -1,7 +1,7 @@
 import cors from "cors";
 import dotenv from "dotenv";
 import express from "express";
-import { clearAndCreateDB, connectDB } from "./db";
+import { connectDB } from "./db";
 import "./models";
 import router from "./routers";
 import seeders from "./seeders";
@@ -27,7 +27,7 @@ const start = async () => {
 	try {
 		await connectDB();
 		// await createDB();
-		await clearAndCreateDB();
+		// await clearAndCreateDB();
 		await seeders.clearAndCreateAllData();
 
 		app.listen(PORT, () => {

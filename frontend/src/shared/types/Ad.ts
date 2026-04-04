@@ -7,7 +7,7 @@ export type Ad =
 			price: number;
 			category: Category & { slug: "auto" };
 			params: AutoItemParams;
-			description: string;
+			description?: string;
 			createdAt: string;
 			updatedAt: string;
 	  }

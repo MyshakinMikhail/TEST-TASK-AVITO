@@ -101,18 +101,20 @@ export default function Ads() {
 					setIsNeedRevision={setIsNeedRevision}
 					setCurrPage={setCurrPage}
 				/>
-				<AdsList ads={ads} viewMode={viewMode} />
-			</div>
-			<div className={classes.pagination}>
-				<Pagination
-					current={currPage}
-					align="center"
-					size="large"
-					total={total}
-					defaultPageSize={limit}
-					showSizeChanger={false}
-					onChange={value => setCurrPage(value)}
-				/>
+				<div className={classes.items}>
+					<AdsList ads={ads} viewMode={viewMode} />
+					<div className={classes.pagination}>
+						<Pagination
+							current={currPage}
+							align="center"
+							size="large"
+							total={total}
+							defaultPageSize={limit}
+							showSizeChanger={false}
+							onChange={value => setCurrPage(value)}
+						/>
+					</div>
+				</div>
 			</div>
 		</div>
 	);

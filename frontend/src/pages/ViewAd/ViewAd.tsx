@@ -3,6 +3,7 @@ import { Alert, Button, Divider, Image } from "antd";
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { api } from "../../shared/api";
+import { PARAM_LABELS } from "../../shared/const";
 import { formatDate } from "../../shared/lib";
 import type { Ad } from "../../shared/types";
 import classes from "./ViewAd.module.css";
@@ -10,22 +11,26 @@ import classes from "./ViewAd.module.css";
 export default function ViewAd() {
 	const { id } = useParams();
 	const [ad, setAd] = useState<Ad | null>(null);
-	const [isNeedRevision, setIsNeedRevision] = useState<boolean>(false);
+	const [emptyFields, setEmptyFields] = useState<string[]>([]);
+	const [filledFields, setFilledFields] = useState<string[]>([]);
 	const navigate = useNavigate();
 
 	useEffect(() => {
 		const fetchProduct = async () => {
 			const response = await api.get(`/items/${id}`);
 
+			console.log(response.data.empty);
+
 			setAd(response.data.ad);
-			setIsNeedRevision(response.data.isAdNeedRevision);
+			setEmptyFields(response.data.empty);
+			setFilledFields(response.data.filled);
 		};
 
 		fetchProduct();
 	}, []);
 
 	if (!ad) {
-		return <div>loader</div>;
+		return <div>Loading...</div>;
 	}
 
 	return (
@@ -57,15 +62,19 @@ export default function ViewAd() {
 				<Image alt="example" src="/emptyPicture.png" className={classes.image} />
 
 				<div className={classes.adContend}>
-					{isNeedRevision && (
+					{emptyFields.length !== 0 && (
 						<Alert
 							title={<div style={{ fontWeight: "500" }}>Требуются доработки</div>}
 							description={
 								<div>
 									<div>У объявления не заполнены поля:</div>
-									<div className={classes.revisionList}>
-										<div className={classes.dot}></div>
-										<div>Тут что-то</div>
+									<div>
+										{emptyFields.map(field => (
+											<div key={field} className={classes.revisionList}>
+												<div className={classes.dot}></div>
+												<div>{PARAM_LABELS[field]}</div>
+											</div>
+										))}
 									</div>
 								</div>
 							}
@@ -77,21 +86,25 @@ export default function ViewAd() {
 					<div style={{ fontWeight: "500" }}>Характеристики</div>
 					<div className={classes.characteristics}>
 						<div className={classes.characteristicsName}>
-							<div>Тип</div>
-							<div>Бренд</div>
-							<div>Модель</div>
+							{filledFields.map(field => (
+								<div key={field}>{PARAM_LABELS[field]}</div>
+							))}
 						</div>
 						<div>
-							<div>параметр</div>
-							<div>параметр</div>
-							<div>параметр</div>
+							{filledFields.map(field => (
+								<div key={field}> {ad.params[field as keyof typeof ad.params]}</div>
+							))}
 						</div>
 					</div>
 				</div>
 			</div>
 			<div className={classes.description}>
 				<div style={{ fontWeight: "500" }}>Описание</div>
-				<div style={{ fontSize: "16px", lineHeight: 1.3 }}>{ad.description}</div>
+				{ad.description ? (
+					<div style={{ fontSize: "16px", lineHeight: 1.3 }}>{ad.description}</div>
+				) : (
+					<div style={{ fontSize: "16px" }}>У данного товара нет описания</div>
+				)}
 			</div>
 		</div>
 	);
