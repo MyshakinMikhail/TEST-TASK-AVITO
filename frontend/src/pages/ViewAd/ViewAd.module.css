@@ -1,0 +1,92 @@
+.container {
+	padding: 30px;
+}
+
+.topHeader {
+	display: flex;
+	justify-content: space-between;
+
+	font-size: 38px;
+	font-weight: 500;
+
+	margin-bottom: 20px;
+}
+
+.bottomHeader {
+	display: flex;
+	justify-content: space-between;
+
+	font-size: 20px;
+}
+
+.dates {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	color: var(--text);
+	line-height: 1.2;
+}
+
+.button {
+	font-weight: 100;
+}
+
+.image {
+	background-color: #fafafa;
+	max-width: 620px;
+	max-height: auto;
+	position: relative;
+	border-radius: 10px;
+	display: block;
+}
+
+.mainContent {
+	display: flex;
+	justify-content: flex-start;
+	align-items: flex-start;
+
+	gap: 40px;
+	margin-top: 40px;
+	margin-bottom: 20px;
+}
+
+.revisionList {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+	margin-top: 8px;
+}
+
+.alert {
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.characteristics {
+	display: flex;
+	gap: 100px;
+
+	font-size: 16px;
+}
+
+.characteristicsName {
+	color: var(--text);
+	font-weight: 500;
+}
+
+.dot {
+	width: 4px;
+	height: 4px;
+	border-radius: 50%;
+	background-color: black;
+	display: inline-block;
+}
+
+.adContend {
+	display: flex;
+	flex-direction: column;
+	gap: 30px;
+}
+
+.descriptionTitle {
+	font-weight: 500;
+}

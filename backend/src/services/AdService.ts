@@ -74,4 +74,16 @@ export const AdService = {
 			total: count,
 		};
 	},
+
+	getAdById: async (id: number) => {
+		const ad = await Ad.findByPk(id, {
+			include: [
+				{
+					model: Category,
+					as: "category",
+				},
+			],
+		});
+		return ad;
+	},
 };

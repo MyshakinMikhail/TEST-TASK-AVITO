@@ -81,7 +81,7 @@ export default function Ads() {
 							const [newSortMode, newSortDirection] = value.split("_");
 							setSortMode(newSortMode);
 							setSortDirection(newSortDirection);
-						}}
+						}} // !!!тут когда выбран узкий, умещается не все
 						options={[
 							{ value: "createdAt_DESC", label: "По новизне (сначала новые)" },
 							{ value: "createdAt_ASC", label: "По новизне (сначала старые)" },

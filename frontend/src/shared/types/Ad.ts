@@ -1,16 +1,38 @@
 import type { Category } from "./Category";
 
-export type Ad = {
-	id: number;
-	category: Category;
-	title: string;
-	needsRevision?: boolean;
-	description: string;
-	price: number;
-	params: AutoItemParams | RealEstateItemParams | ElectronicsItemParams;
-};
+export type Ad =
+	| {
+			id: string;
+			title: string;
+			price: number;
+			category: Category & { slug: "auto" };
+			params: AutoItemParams;
+			description: string;
+			createdAt: string;
+			updatedAt: string;
+	  }
+	| {
+			id: string;
+			title: string;
+			price: number;
+			category: Category & { slug: "real_estate" };
+			params: RealEstateItemParams;
+			description: string;
+			createdAt: string;
+			updatedAt: string;
+	  }
+	| {
+			id: string;
+			title: string;
+			price: number;
+			category: Category & { slug: "electronics" };
+			params: ElectronicsItemParams;
+			description: string;
+			createdAt: string;
+			updatedAt: string;
+	  };
 
-type AutoItemParams = {
+export type AutoItemParams = {
 	brand?: string;
 	model?: string;
 	yearOfManufacture?: number;
@@ -19,14 +41,14 @@ type AutoItemParams = {
 	enginePower?: number;
 };
 
-type RealEstateItemParams = {
+export type RealEstateItemParams = {
 	type?: "flat" | "house" | "room";
 	address?: string;
 	area?: number;
 	floor?: number;
 };
 
-type ElectronicsItemParams = {
+export type ElectronicsItemParams = {
 	type?: "phone" | "laptop" | "misc";
 	brand?: string;
 	model?: string;

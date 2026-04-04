@@ -1,4 +1,4 @@
+import { formatDate } from "./formatDate";
 import { getDeclension } from "./getDeclension";
 
-export { getDeclension };
-
+export { formatDate, getDeclension };

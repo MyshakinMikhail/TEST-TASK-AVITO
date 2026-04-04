@@ -38,11 +38,11 @@ Ad.init(
 			allowNull: false,
 		},
 		title: {
-			type: DataTypes.STRING,
+			type: DataTypes.TEXT,
 			allowNull: false,
 		},
 		description: {
-			type: DataTypes.STRING,
+			type: DataTypes.TEXT,
 			allowNull: false,
 		},
 		price: {

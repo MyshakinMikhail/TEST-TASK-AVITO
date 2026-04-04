@@ -1,0 +1,51 @@
+.container {
+	display: flex;
+	flex-direction: column;
+
+	padding: 30px;
+}
+
+.header {
+	font-size: 28px;
+	font-weight: 500;
+
+	margin-bottom: 15px;
+}
+
+.title {
+	font-size: 20px;
+	font-weight: 500;
+	line-height: 1.7;
+}
+
+.adItem {
+	display: flex;
+	flex-direction: column;
+
+	width: 100%;
+	line-height: 2;
+}
+
+.input {
+	max-width: 600px;
+}
+
+.priceContainer {
+	display: flex;
+	justify-content: flex-start;
+	align-items: center;
+	gap: 40px;
+}
+
+.button {
+	max-width: fit-content;
+	background-color: #f9f1e6;
+	color: #ffa940;
+}
+
+.footerButtons {
+	display: flex;
+	gap: 20px;
+
+	margin-top: 20px;
+}
