@@ -41,15 +41,23 @@ export default function ViewAd() {
 					<div>{ad.price} ₽</div>
 				</div>
 				<div className={classes.bottomHeader}>
-					<Button
-						type="primary"
-						icon={<EditOutlined />}
-						iconPlacement="end"
-						className={classes.button}
-						onClick={() => navigate(`/ads/${id}/edit`, { state: { ad } })}
-					>
-						Редактировать
-					</Button>
+					<div className={classes.headerButtons}>
+						<Button
+							className={classes.button}
+							onClick={() => navigate(`/ads`)}
+						>
+							Вернуться на главную
+						</Button>
+						<Button
+							type="primary"
+							icon={<EditOutlined />}
+							iconPlacement="end"
+							className={classes.button}
+							onClick={() => navigate(`/ads/${id}/edit`, { state: { ad } })}
+						>
+							Редактировать
+						</Button>
+					</div>
 					<div className={classes.dates}>
 						<div>Опубликовано: {formatDate(ad?.createdAt)}</div>
 						<div>Отредактировано: {formatDate(ad?.updatedAt)}</div>

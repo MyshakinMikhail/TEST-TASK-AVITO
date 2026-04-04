@@ -47,6 +47,7 @@ export default function EditAd() {
 				</>
 			),
 			placement,
+			duration: 7,
 		});
 	};
 
@@ -94,7 +95,7 @@ export default function EditAd() {
 			openNotification("top");
 			setTimeout(() => {
 				navigate(`/ads/${id}`);
-			}, 8000);
+			}, 7000);
 		} else {
 			setError(response.data.message);
 		}
@@ -211,7 +212,7 @@ export default function EditAd() {
 					<Button type="primary" onClick={handleUpdateAd}>
 						Сохранить
 					</Button>
-					<Button color="default" variant="filled">
+					<Button color="default" variant="filled" onClick={() => navigate(`/ads/${id}`)}>
 						Отменить
 					</Button>
 				</div>

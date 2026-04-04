@@ -50,6 +50,12 @@
 	margin-bottom: 20px;
 }
 
+.headerButtons {
+	display: flex;
+	align-items: center;
+	gap: 20px;
+}
+
 .revisionList {
 	display: flex;
 	gap: 10px;
