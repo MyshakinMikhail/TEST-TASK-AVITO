@@ -14,7 +14,6 @@ type Props = {
 };
 
 const RenderParams = ({ form, setForm }: Props) => {
-	console.log("form ", form);
 	if (!form) return null;
 
 	switch (form.category.slug) {
