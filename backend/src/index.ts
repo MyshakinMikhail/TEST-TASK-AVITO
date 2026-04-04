@@ -1,9 +1,10 @@
 import cors from "cors";
 import dotenv from "dotenv";
 import express from "express";
-import { connectDB } from "./db";
+import { clearAndCreateDB, connectDB } from "./db";
 import "./models";
 import router from "./routers";
+import seeders from "./seeders";
 
 dotenv.config();
 const PORT = process.env.SERVER_PORT || 3001;
@@ -26,8 +27,8 @@ const start = async () => {
 	try {
 		await connectDB();
 		// await createDB();
-
-		// await seeders.clearAndCreateAllData();
+		await clearAndCreateDB();
+		await seeders.clearAndCreateAllData();
 
 		app.listen(PORT, () => {
 			console.log(`🚀 Server is running on port ${PORT}`);

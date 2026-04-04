@@ -1,3 +1,4 @@
-import { AdController } from "./adController";
+import { AdController } from "./AdController";
+import { CategoryController } from "./CategoryController";
 
-export { AdController };
+export { AdController, CategoryController };

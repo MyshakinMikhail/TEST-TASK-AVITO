@@ -1,11 +1,24 @@
 import type { Request, Response } from "express";
 import { AdService } from "../services";
+import { isAdNeedRevision } from "./../utils/isAdNeedRevision";
 
 export const AdController = {
 	getAllItems: async (req: Request, res: Response) => {
-		// const { q, limit, skip, needsRevision, sortColumn, sortDirection } = req.query;
-
 		const ads = await AdService.getAds(req.query);
 		res.status(200).json({ ads, message: "Успешное получение объявлений" });
+	},
+
+	getItemById: async (req: Request, res: Response) => {
+		const { id } = req.params;
+		const ad = await AdService.getAdById(Number(id));
+		if (!ad) {
+			return res.status(404).json({ message: "Объявление с данным id не найден" });
+		}
+
+		res.status(200).json({
+			ad,
+			isAdNeedRevision: isAdNeedRevision(ad),
+			message: "Успешное получение объявления по id",
+		});
 	},
 };
