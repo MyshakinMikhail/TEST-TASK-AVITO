@@ -24,4 +24,20 @@ export const AdController = {
 			message: "Успешное получение объявления по id",
 		});
 	},
+
+	updateAdById: async (req: Request, res: Response) => {
+		const { id } = req.params;
+		const data = req.body;
+
+		const newAd = await AdService.updateAdById(Number(id), data);
+
+		if (!newAd) {
+			return res.status(404).json({ message: "Объявление не найдено" });
+		}
+
+		res.status(200).json({
+			ad: newAd,
+			message: "Объявление успешно обновлено",
+		});
+	},
 };

@@ -1,3 +1,11 @@
+export type ItemUpdateIn = {
+	categoryId: number;
+	title: string;
+	description?: string;
+	price: number;
+	params: AutoItemParams | RealEstateItemParams | ElectronicsItemParams;
+};
+
 export type AutoItemParams = {
 	brand?: string;
 	model?: string;

@@ -1,6 +1,7 @@
 import { Op, OrderItem } from "sequelize";
 import { Ad, Category } from "../models";
 import { AdAttributes } from "../models/Ad";
+import { ItemUpdateIn } from "../types";
 import { checkAdParamsAndDescripton } from "../utils";
 
 type paramsType = {
@@ -86,6 +87,20 @@ export const AdService = {
 				},
 			],
 		});
+		return ad;
+	},
+	updateAdById: async (id: number, data: ItemUpdateIn) => {
+		let ad = await Ad.findByPk(id);
+		if (!ad) return null;
+
+		await ad.update({
+			categoryId: data.categoryId,
+			title: data.title,
+			description: data.description,
+			price: data.price,
+			params: data.params,
+		});
+
 		return ad;
 	},
 };

@@ -1,3 +1,8 @@
-import type { AutoItemParams, ElectronicsItemParams, RealEstateItemParams } from "./ad.types";
+import type {
+	AutoItemParams,
+	ElectronicsItemParams,
+	ItemUpdateIn,
+	RealEstateItemParams,
+} from "./ad.types";
 
-export { AutoItemParams, ElectronicsItemParams, RealEstateItemParams };
+export { AutoItemParams, ElectronicsItemParams, ItemUpdateIn, RealEstateItemParams };
