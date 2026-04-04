@@ -1,6 +1,6 @@
 import type { Request, Response } from "express";
 import { AdService } from "../services";
-import { isAdNeedRevision } from "./../utils/isAdNeedRevision";
+import { checkAdParamsAndDescripton } from "../utils";
 
 export const AdController = {
 	getAllItems: async (req: Request, res: Response) => {
@@ -15,9 +15,12 @@ export const AdController = {
 			return res.status(404).json({ message: "Объявление с данным id не найден" });
 		}
 
+		const { empty, filled } = checkAdParamsAndDescripton(ad);
+
 		res.status(200).json({
 			ad,
-			isAdNeedRevision: isAdNeedRevision(ad),
+			empty: empty,
+			filled: filled,
 			message: "Успешное получение объявления по id",
 		});
 	},

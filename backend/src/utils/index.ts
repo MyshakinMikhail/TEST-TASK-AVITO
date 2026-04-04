@@ -1,3 +1,3 @@
-import { isAdNeedRevision } from "./isAdNeedRevision";
+import { checkAdParamsAndDescripton } from "./checkAdParams";
 
-export { isAdNeedRevision };
+export { checkAdParamsAndDescripton };

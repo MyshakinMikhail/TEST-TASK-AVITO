@@ -1,7 +1,7 @@
 import { Op, OrderItem } from "sequelize";
 import { Ad, Category } from "../models";
 import { AdAttributes } from "../models/Ad";
-import { isAdNeedRevision } from "../utils";
+import { checkAdParamsAndDescripton } from "../utils";
 
 type paramsType = {
 	q?: string; // +
@@ -55,19 +55,21 @@ export const AdService = {
 		});
 
 		if (needsRevision === "true") {
-			rows = rows.filter(ad => isAdNeedRevision(ad));
+			rows = rows.filter(ad => checkAdParamsAndDescripton(ad).empty.length !== 0);
 			count = rows.length;
 		}
 
 		const paginatedRows = rows.slice(Number(skip), Number(skip) + Number(limit));
 
-		const items = paginatedRows.map((ad: AdAttributes) => ({
-			id: ad.id,
-			category: ad.category,
-			title: ad.title,
-			price: ad.price,
-			needsRevision: isAdNeedRevision(ad),
-		}));
+		const items = paginatedRows.map((ad: AdAttributes) => {
+			return {
+				id: ad.id,
+				category: ad.category,
+				title: ad.title,
+				price: ad.price,
+				needsRevision: checkAdParamsAndDescripton(ad).empty.length !== 0,
+			};
+		});
 
 		return {
 			items,
