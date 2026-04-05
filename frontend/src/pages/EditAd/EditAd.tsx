@@ -5,7 +5,7 @@ import type { NotificationPlacement } from "antd/es/notification/interface";
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
-import { AdService } from "../../entities/ads/api";
+import { AdService, storage } from "../../entities/ads/api";
 import { getItemById } from "../../entities/ads/model/asyncThunks";
 import { getAllCategories } from "../../entities/categories/model/asyncThunks";
 import type { AppDispatch, RootState } from "../../shared/lib/store";
@@ -109,6 +109,7 @@ export default function EditAd() {
 			});
 
 			if (response.status === 200) {
+				storage.setLastUpdate(item)
 				openNotification("top");
 
 				setTimeout(() => {
