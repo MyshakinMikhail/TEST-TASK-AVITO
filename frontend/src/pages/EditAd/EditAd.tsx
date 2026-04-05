@@ -65,28 +65,31 @@ export default function EditAd() {
 	}, [id, location.state, dispatch]);
 
 	useEffect(() => {
-		if (location.state?.item) {
-			const ad = location.state.item;
+		const setFormFunc = () => {
+			if (location.state?.item) {
+				const ad = location.state.item;
 
-			setForm({
-				title: ad.title,
-				price: ad.price,
-				description: ad.description,
-				category: ad.category,
-				params: ad.params,
-			});
-			return;
-		}
+				setForm({
+					title: ad.title,
+					price: ad.price,
+					description: ad.description,
+					category: ad.category,
+					params: ad.params,
+				});
+				return;
+			}
 
-		if (item) {
-			setForm({
-				title: item.title,
-				price: item.price,
-				description: item.description,
-				category: item.category,
-				params: item.params,
-			});
-		}
+			if (item) {
+				setForm({
+					title: item.title,
+					price: item.price,
+					description: item.description,
+					category: item.category,
+					params: item.params,
+				});
+			}
+		};
+		setFormFunc();
 	}, [item, location.state]);
 
 	const handleUpdateAd = async () => {
@@ -120,7 +123,7 @@ export default function EditAd() {
 		} catch (error) {
 			notifApi.error({
 				message: "Ошибка",
-				description: "Не удалось обновить объявление",
+				description: `Не удалось обновить объявление: ${error}`,
 			});
 		}
 	};
