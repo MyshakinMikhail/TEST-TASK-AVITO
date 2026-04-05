@@ -32,7 +32,7 @@ export const getAllItems = createAsyncThunk<
 	{ rejectValue: RejectValue }
 >("getAllItems", async (params, { rejectWithValue }) => {
 	try {
-		await new Promise(resolve => setTimeout(resolve, 1000)); // искусственная задержка
+		// await new Promise(resolve => setTimeout(resolve, 1000)); // искусственная задержка
 
 		const response = await api.get("/items", { params });
 		return {
