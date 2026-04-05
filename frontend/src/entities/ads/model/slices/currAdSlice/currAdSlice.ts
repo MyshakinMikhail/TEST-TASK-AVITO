@@ -1,6 +1,6 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
-import type { Ad } from "../../../shared/types";
-import { getItemById } from "./asyncThunks";
+import type { Ad } from "../../../../../shared/types";
+import { getItemById } from "../../asyncThunks";
 
 type initialStateType = {
 	item: Ad | null;
@@ -51,5 +51,4 @@ const currAdSlice = createSlice({
 	},
 });
 
-export const {} = currAdSlice.actions;
 export const currAdReducer = currAdSlice.reducer;

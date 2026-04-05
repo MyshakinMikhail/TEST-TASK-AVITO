@@ -5,8 +5,8 @@ import { useDispatch, useSelector } from "react-redux";
 import { useNavigate, useParams } from "react-router-dom";
 import { getItemById } from "../../entities/ads/model/asyncThunks";
 import { PARAM_LABELS } from "../../shared/const";
-import { formatDate } from "../../shared/lib";
 import type { AppDispatch, RootState } from "../../shared/lib/store";
+import { formatDate } from "../../shared/lib/utils";
 import classes from "./ViewAd.module.css";
 
 export default function ViewAd() {

@@ -3,6 +3,10 @@ export const formatDate = (isoDate: string | undefined): string => {
 
 	const date = new Date(isoDate);
 
+	if (isNaN(date.getTime())) {
+		return "Дата некорректна";
+	}
+
 	return new Intl.DateTimeFormat("ru-RU", {
 		day: "numeric",
 		month: "long",

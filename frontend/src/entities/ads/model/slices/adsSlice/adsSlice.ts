@@ -1,6 +1,6 @@
 import { createSlice } from "@reduxjs/toolkit";
-import type { Ad } from "../../../shared/types/Ad";
-import { getAllItems } from "./asyncThunks";
+import type { Ad } from "../../../../../shared/types/Ad";
+import { getAllItems } from "../../asyncThunks";
 
 type InitialStateType = {
 	items: Ad[];
@@ -19,9 +19,7 @@ const initialState: InitialStateType = {
 const adsSlice = createSlice({
 	name: "adsReducer",
 	initialState,
-	reducers: {
-		updateAd: () => {},
-	},
+	reducers: {},
 	extraReducers: buider => {
 		buider.addCase(getAllItems.pending, state => {
 			state.loading = true;
@@ -46,5 +44,4 @@ const adsSlice = createSlice({
 	},
 });
 
-export const { updateAd } = adsSlice.actions;
 export const adsReducer = adsSlice.reducer;
