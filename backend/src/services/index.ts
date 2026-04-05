@@ -1,4 +1,4 @@
-import { AdService } from "./AdService";
-import { CategoryService } from "./CategoryService";
+import { AdService } from "./AdService/AdService";
+import { CategoryService } from "./CategoryService/CategoryService";
 
 export { AdService, CategoryService };

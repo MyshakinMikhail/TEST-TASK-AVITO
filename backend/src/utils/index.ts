@@ -1,3 +1,3 @@
-import { checkAdParamsAndDescripton } from "./checkAdParamsAndDescripton";
+import { checkAdParamsAndDescripton } from "./checkAdParamsAndDescripton/checkAdParamsAndDescripton";
 
 export { checkAdParamsAndDescripton };

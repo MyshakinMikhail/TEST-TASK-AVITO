@@ -1,5 +1,5 @@
-import { CATEGORY_PARAMS } from "../const";
-import { AdAttributes } from "../models/Ad";
+import { CATEGORY_PARAMS } from "../../const";
+import { AdAttributes } from "../../models/Ad";
 
 type ParamsCheckResult = {
 	filled: string[];

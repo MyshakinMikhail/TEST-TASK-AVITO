@@ -1,8 +1,8 @@
 import { Op, OrderItem } from "sequelize";
-import { Ad, Category } from "../models";
-import { AdAttributes } from "../models/Ad";
-import { ItemUpdateIn } from "../types";
-import { checkAdParamsAndDescripton } from "../utils";
+import { Ad, Category } from "../../models";
+import { AdAttributes } from "../../models/Ad";
+import { ItemUpdateIn } from "../../types";
+import { checkAdParamsAndDescripton } from "../../utils";
 
 type paramsType = {
 	q?: string; // +
