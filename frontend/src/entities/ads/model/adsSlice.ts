@@ -28,7 +28,7 @@ const adsSlice = createSlice({
 			state.error = null;
 		});
 		buider.addCase(getAllItems.fulfilled, (state, action) => {
-			console.log("updateAll")
+			console.log("updateAll");
 			state.loading = false;
 			state.items = action.payload.items;
 			state.total = action.payload.total;

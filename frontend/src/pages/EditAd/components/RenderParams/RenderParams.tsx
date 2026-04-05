@@ -16,7 +16,7 @@ type Props = {
 const RenderParams = ({ form, setForm }: Props) => {
 	if (!form) return null;
 
-	switch (form.category.slug) {
+	switch (form.category?.slug) {
 		case "auto":
 			const auto = form.params as AutoItemParams;
 			return (

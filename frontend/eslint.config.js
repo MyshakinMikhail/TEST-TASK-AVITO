@@ -2,49 +2,59 @@ import js from "@eslint/js";
 import prettierPlugin from "eslint-plugin-prettier";
 import reactHooks from "eslint-plugin-react-hooks";
 import reactRefresh from "eslint-plugin-react-refresh";
-import { defineConfig, globalIgnores } from "eslint/config";
 import globals from "globals";
-import path from "path";
 import tseslint from "typescript-eslint";
 
-export default defineConfig([
-	globalIgnores(["dist"]),
+export default tseslint.config(
+	// 1. Игнорируемые файлы и папки
 	{
-		files: ["**/*.{ts,tsx}"],
-		ignores: ["node_modules", "dist"],
+		ignores: ["dist", "node_modules", "build", "coverage", "*.config.js"],
+	},
+
+	// 2. Базовые рекомендованные конфиги
+	js.configs.recommended,
+	...tseslint.configs.recommended,
+
+	// 3. Конфигурация для React Hooks
+	{
 		plugins: {
-			prettier: prettierPlugin,
+			"react-hooks": reactHooks,
 		},
-		extends: [
-			js.configs.recommended,
-			tseslint.configs.recommended,
-			reactHooks.configs["recommended-latest"],
-			reactRefresh.configs.vite,
-		],
+		rules: reactHooks.configs.recommended.rules,
+	},
+
+	// 4. Основной конфиг для ваших файлов
+	{
+		files: ["**/*.{ts,tsx,js,jsx}"],
+		plugins: {
+			prettier: prettierPlugin, // 👈 Плагин подключен здесь
+			"react-refresh": reactRefresh,
+		},
 		languageOptions: {
 			ecmaVersion: 2020,
-			globals: globals.browser,
+			globals: {
+				...globals.browser,
+				...globals.es2020,
+			},
 			sourceType: "module",
 		},
-		settings: {
-			"import/resolver": {
-				alias: {
-					map: [["@", path.resolve(process.cwd(), "src")]],
-					extensions: [".ts", ".tsx", ".js", ".jsx"],
-				},
-			},
-		},
 		rules: {
+			// Prettier правило теперь будет работать
 			"prettier/prettier": "error",
 
+			// TypeScript правила
 			"@typescript-eslint/no-unused-vars": [
 				"warn",
 				{
 					argsIgnorePattern: "^_",
 					varsIgnorePattern: "^_",
+					caughtErrorsIgnorePattern: "^_",
 				},
 			],
 			"@typescript-eslint/no-explicit-any": "warn",
+
+			// React Refresh (только для экспортируемых компонентов)
+			"react-refresh/only-export-components": ["warn", { allowConstantExport: true }],
 		},
-	},
-]);
+	}
+);

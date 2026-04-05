@@ -10,7 +10,6 @@ import type { CategorySlugs } from "../../shared/types";
 import classes from "./Ads.module.css";
 import { Filtets } from "./components";
 
-// !!! Убрать от сюда этот тип
 export type FiltersType = {
 	categories: CategorySlugs[];
 };
@@ -77,7 +76,7 @@ export default function Ads() {
 							const [newSortMode, newSortDirection] = value.split("_");
 							setSortMode(newSortMode);
 							setSortDirection(newSortDirection);
-						}} // !!!тут когда выбран узкий, умещается не все
+						}}
 						options={[
 							{ value: "createdAt_DESC", label: "По новизне (сначала новые)" },
 							{ value: "createdAt_ASC", label: "По новизне (сначала старые)" },

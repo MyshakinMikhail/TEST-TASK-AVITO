@@ -41,6 +41,7 @@ export default function EditAd() {
 	const dispatch = useDispatch<AppDispatch>();
 
 	const [notifApi, contextHolder] = notification.useNotification();
+
 	// !!! форму в фичи
 	const openNotification = (placement: NotificationPlacement) => {
 		notifApi.success({
@@ -109,7 +110,7 @@ export default function EditAd() {
 			});
 
 			if (response.status === 200) {
-				storage.setLastUpdate(item)
+				storage.setLastUpdate(item);
 				openNotification("top");
 
 				setTimeout(() => {

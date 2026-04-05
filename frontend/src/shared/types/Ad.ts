@@ -6,7 +6,7 @@ type BaseAd = {
 	title: string;
 	price: number;
 	description?: string;
-	needsRevision?: boolean; // !!!
+	needsRevision?: boolean;
 	createdAt: string;
 	updatedAt: string;
 };

@@ -85,19 +85,25 @@ export default function ViewAd() {
 					)}
 					<div style={{ fontWeight: "500" }}>Характеристики</div>
 					<div className={classes.characteristics}>
-						<div className={classes.characteristicsName}>
-							{filledParams.map(field => (
-								<div key={field}>{PARAM_LABELS[field]}</div>
-							))}
-						</div>
-						<div>
-							{filledParams.map(field => (
-								<div key={field}>
-									{" "}
-									{item?.params[field as keyof typeof item.params]}
+						{filledParams.length === 0 ? (
+							<div>У данного товара нет заполненных характеристик</div>
+						) : (
+							<>
+								<div className={classes.characteristicsName}>
+									{filledParams.map(field => (
+										<div key={field}>{PARAM_LABELS[field]}</div>
+									))}
 								</div>
-							))}
-						</div>
+								<div>
+									{filledParams.map(field => (
+										<div key={field}>
+											{" "}
+											{item?.params[field as keyof typeof item.params]}
+										</div>
+									))}
+								</div>
+							</>
+						)}
 					</div>
 				</div>
 			</div>

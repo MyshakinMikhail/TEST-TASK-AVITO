@@ -20,8 +20,6 @@ export function checkAdParamsAndDescripton(item: AdAttributes): ParamsCheckResul
 
 	if (item.description === "") {
 		empty.push("description");
-	} else {
-		filled.push("description");
 	}
 
 	const safeParams = params as Record<string, unknown>;
