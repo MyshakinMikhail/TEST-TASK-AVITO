@@ -1,7 +1,8 @@
-import { Button, Checkbox, Collapse, Divider, Switch, type CollapseProps } from "antd";
-import { useEffect, useState, type Dispatch, type SetStateAction } from "react";
-import { fetchAllCategories } from "../../../../entities/categories/api";
-import type { Category } from "../../../../shared/types";
+import { Alert, Button, Checkbox, Collapse, Divider, Switch, type CollapseProps } from "antd";
+import { useEffect, type Dispatch, type SetStateAction } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { getAllCategories } from "../../../../entities/categories/model/asyncThunks";
+import type { AppDispatch, RootState } from "../../../../shared/lib/store";
 import type { FiltersType } from "../../Ads";
 import classes from "./Filtets.module.css";
 
@@ -20,15 +21,11 @@ export default function Filtets({
 	setIsNeedRevision,
 	setCurrPage,
 }: Props) {
-	const [categories, setCategories] = useState<Category[] | null>([]);
+	const { categories, errorCategories } = useSelector((state: RootState) => state.categories);
+	const dispatch = useDispatch<AppDispatch>();
 
 	useEffect(() => {
-		const fetchCategories = async () => {
-			const categories = await fetchAllCategories();
-			setCategories(categories);
-		};
-
-		fetchCategories();
+		dispatch(getAllCategories());
 	}, []);
 
 	const items: CollapseProps["items"] = [
@@ -72,6 +69,7 @@ export default function Filtets({
 			<div className={classes.filters}>
 				<div className={classes.header}>Фильтры</div>
 				<Collapse items={items} ghost defaultActiveKey={["1"]} />
+				{errorCategories && <Alert title={errorCategories} type="error" showIcon />}
 				<Divider />
 				<div className={classes.needProcessing}>
 					<div className={classes.needProcessingText}>Только требующие доработок</div>

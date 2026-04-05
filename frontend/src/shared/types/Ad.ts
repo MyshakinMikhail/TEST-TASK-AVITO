@@ -1,36 +1,29 @@
 import type { Category } from "./Category";
 
+type BaseAd = {
+	id: number;
+	categoryId: number;
+	title: string;
+	price: number;
+	description?: string;
+	needsRevision?: boolean; // !!!
+	createdAt: string;
+	updatedAt: string;
+};
+
 export type Ad =
-	| {
-			id: string;
-			title: string;
-			price: number;
+	| (BaseAd & {
 			category: Category & { slug: "auto" };
 			params: AutoItemParams;
-			description?: string;
-			createdAt: string;
-			updatedAt: string;
-	  }
-	| {
-			id: string;
-			title: string;
-			price: number;
+	  })
+	| (BaseAd & {
 			category: Category & { slug: "real_estate" };
 			params: RealEstateItemParams;
-			description: string;
-			createdAt: string;
-			updatedAt: string;
-	  }
-	| {
-			id: string;
-			title: string;
-			price: number;
+	  })
+	| (BaseAd & {
 			category: Category & { slug: "electronics" };
 			params: ElectronicsItemParams;
-			description: string;
-			createdAt: string;
-			updatedAt: string;
-	  };
+	  });
 
 export type AutoItemParams = {
 	brand?: string;

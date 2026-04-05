@@ -1,51 +1,43 @@
 import { EditOutlined } from "@ant-design/icons";
-import { Alert, Button, Divider, Image } from "antd";
-import { useEffect, useState } from "react";
+import { Alert, Button, Divider, Image, Spin } from "antd";
+import { useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import { useNavigate, useParams } from "react-router-dom";
-import { api } from "../../shared/api";
+import { getItemById } from "../../entities/ads/model/asyncThunks";
 import { PARAM_LABELS } from "../../shared/const";
 import { formatDate } from "../../shared/lib";
-import type { Ad } from "../../shared/types";
+import type { AppDispatch, RootState } from "../../shared/lib/store";
 import classes from "./ViewAd.module.css";
 
 export default function ViewAd() {
 	const { id } = useParams();
-	const [ad, setAd] = useState<Ad | null>(null);
-	const [emptyFields, setEmptyFields] = useState<string[]>([]);
-	const [filledFields, setFilledFields] = useState<string[]>([]);
 	const navigate = useNavigate();
+	const { item, filledParams, emptyParams, loading, error } = useSelector(
+		(state: RootState) => state.currAd
+	);
+	const dispatch = useDispatch<AppDispatch>();
 
 	useEffect(() => {
-		const fetchProduct = async () => {
-			const response = await api.get(`/items/${id}`);
-
-			console.log(response.data.empty);
-
-			setAd(response.data.ad);
-			setEmptyFields(response.data.empty);
-			setFilledFields(response.data.filled);
-		};
-
-		fetchProduct();
+		dispatch(getItemById(Number(id)));
 	}, []);
 
-	if (!ad) {
-		return <div>Loading...</div>;
+	if (loading) {
+		return <Spin className={classes.spin} spinning={loading} />;
+	}
+	if (error) {
+		return <Alert title={error} type="error" showIcon />;
 	}
 
 	return (
 		<div className={classes.container}>
 			<div className={classes.header}>
 				<div className={classes.topHeader}>
-					<div>{ad.title}</div>
-					<div>{ad.price} ₽</div>
+					<div>{item?.title}</div>
+					<div>{item?.price} ₽</div>
 				</div>
 				<div className={classes.bottomHeader}>
 					<div className={classes.headerButtons}>
-						<Button
-							className={classes.button}
-							onClick={() => navigate(`/ads`)}
-						>
+						<Button className={classes.button} onClick={() => navigate(`/ads`)}>
 							Вернуться на главную
 						</Button>
 						<Button
@@ -53,14 +45,14 @@ export default function ViewAd() {
 							icon={<EditOutlined />}
 							iconPlacement="end"
 							className={classes.button}
-							onClick={() => navigate(`/ads/${id}/edit`, { state: { ad } })}
+							onClick={() => navigate(`/ads/${id}/edit`, { state: { item } })}
 						>
 							Редактировать
 						</Button>
 					</div>
 					<div className={classes.dates}>
-						<div>Опубликовано: {formatDate(ad?.createdAt)}</div>
-						<div>Отредактировано: {formatDate(ad?.updatedAt)}</div>
+						<div>Опубликовано: {formatDate(item?.createdAt)}</div>
+						<div>Отредактировано: {formatDate(item?.updatedAt)}</div>
 					</div>
 				</div>
 			</div>
@@ -70,14 +62,14 @@ export default function ViewAd() {
 				<Image alt="example" src="/emptyPicture.png" className={classes.image} />
 
 				<div className={classes.adContend}>
-					{emptyFields.length !== 0 && (
+					{emptyParams.length !== 0 && (
 						<Alert
 							title={<div style={{ fontWeight: "500" }}>Требуются доработки</div>}
 							description={
 								<div>
 									<div>У объявления не заполнены поля:</div>
 									<div>
-										{emptyFields.map(field => (
+										{emptyParams.map(field => (
 											<div key={field} className={classes.revisionList}>
 												<div className={classes.dot}></div>
 												<div>{PARAM_LABELS[field]}</div>
@@ -94,13 +86,16 @@ export default function ViewAd() {
 					<div style={{ fontWeight: "500" }}>Характеристики</div>
 					<div className={classes.characteristics}>
 						<div className={classes.characteristicsName}>
-							{filledFields.map(field => (
+							{filledParams.map(field => (
 								<div key={field}>{PARAM_LABELS[field]}</div>
 							))}
 						</div>
 						<div>
-							{filledFields.map(field => (
-								<div key={field}> {ad.params[field as keyof typeof ad.params]}</div>
+							{filledParams.map(field => (
+								<div key={field}>
+									{" "}
+									{item?.params[field as keyof typeof item.params]}
+								</div>
 							))}
 						</div>
 					</div>
@@ -108,8 +103,8 @@ export default function ViewAd() {
 			</div>
 			<div className={classes.description}>
 				<div style={{ fontWeight: "500" }}>Описание</div>
-				{ad.description ? (
-					<div style={{ fontSize: "16px", lineHeight: 1.3 }}>{ad.description}</div>
+				{item?.description ? (
+					<div style={{ fontSize: "16px", lineHeight: 1.3 }}>{item.description}</div>
 				) : (
 					<div style={{ fontSize: "16px" }}>У данного товара нет описания</div>
 				)}

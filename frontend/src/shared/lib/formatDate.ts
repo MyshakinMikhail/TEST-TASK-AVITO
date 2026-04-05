@@ -1,4 +1,6 @@
-export const formatDate = (isoDate: string): string => {
+export const formatDate = (isoDate: string | undefined): string => {
+	if (!isoDate) return "Дата не сохранена";
+
 	const date = new Date(isoDate);
 
 	return new Intl.DateTimeFormat("ru-RU", {

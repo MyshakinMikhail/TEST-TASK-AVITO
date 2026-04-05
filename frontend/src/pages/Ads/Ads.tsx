@@ -1,10 +1,12 @@
 import { AppstoreOutlined, BarsOutlined } from "@ant-design/icons";
-import { Input, Pagination, Segmented, Select } from "antd";
+import { Alert, Input, Pagination, Segmented, Select, Spin } from "antd";
 import { useEffect, useState } from "react";
-import { AdsList } from "../../entities/product/ui";
-import api from "../../shared/api/axios";
+import { useDispatch, useSelector } from "react-redux";
+import { getAllItems } from "../../entities/ads/model/asyncThunks";
+import { AdsList } from "../../entities/ads/ui";
 import { getDeclension } from "../../shared/lib";
-import type { Ad, CategorySlugs } from "../../shared/types";
+import type { AppDispatch, RootState } from "../../shared/lib/store";
+import type { CategorySlugs } from "../../shared/types";
 import classes from "./Ads.module.css";
 import { Filtets } from "./components";
 
@@ -16,44 +18,38 @@ export type FiltersType = {
 const { Search } = Input;
 
 export default function Ads() {
-	const [ads, setAds] = useState<Ad[]>([]);
 	const [searchContent, setSearchContent] = useState<string>("");
 	const [viewMode, setViewMode] = useState<string>("List");
 	const [sortMode, setSortMode] = useState<string>("title");
 	const [filters, setFilters] = useState<FiltersType>({ categories: [] });
-	const [total, setTotal] = useState<number>(20);
 	const limit = 10;
 	const [sortDirection, setSortDirection] = useState<string>("ASC");
 	const [currPage, setCurrPage] = useState<number>(1);
 	const [isNeedRevision, setIsNeedRevision] = useState<boolean>(false);
 
-	useEffect(() => {
-		const fetchAds = async () => {
-			const response = await api.get("/items", {
-				params: {
-					q: searchContent,
-					limit: limit,
-					skip: (currPage - 1) * limit,
-					categories: filters.categories.join(","),
-					needsRevision: isNeedRevision,
-					sortColumn: sortMode,
-					sortDirection: sortDirection, // нигде не меняем по тз
-				},
-			});
-			console.log("response ", response.data.ads);
+	const { items, total, loading, error } = useSelector((state: RootState) => state.ads);
+	const dispatch = useDispatch<AppDispatch>();
 
-			setAds(response.data.ads.items);
-			setTotal(response.data.ads.total);
-		};
-		fetchAds();
-	}, [searchContent, sortMode, filters, currPage, isNeedRevision, sortDirection]);
+	useEffect(() => {
+		dispatch(
+			getAllItems({
+				q: searchContent,
+				limit: limit,
+				skip: (currPage - 1) * limit,
+				categories: filters.categories.join(","),
+				needsRevision: isNeedRevision,
+				sortColumn: sortMode,
+				sortDirection: sortDirection,
+			})
+		);
+	}, [searchContent, sortMode, filters, currPage, isNeedRevision, sortDirection, dispatch]);
 
 	return (
 		<div className={classes.container}>
 			<div>
 				<div className={classes.textHeader}>Мои объявления</div>
 				<div className={classes.text}>
-					{ads.length} {getDeclension(ads.length)}
+					{items.length} {getDeclension(items.length)}
 				</div>
 			</div>
 			<div className={classes.search}>
@@ -102,7 +98,10 @@ export default function Ads() {
 					setCurrPage={setCurrPage}
 				/>
 				<div className={classes.items}>
-					<AdsList ads={ads} viewMode={viewMode} />
+					{error && <Alert title={error} type="error" showIcon />}
+					<Spin spinning={loading} style={{ marginTop: "20px" }}>
+						<AdsList ads={items} viewMode={viewMode} />
+					</Spin>
 					<div className={classes.pagination}>
 						<Pagination
 							current={currPage}

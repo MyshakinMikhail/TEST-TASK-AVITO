@@ -1,13 +1,15 @@
 // EditAd.tsx (страница редактирования)
 import { BulbOutlined } from "@ant-design/icons";
-import { Button, Divider, Input, notification, Select } from "antd";
+import { Alert, Button, Divider, Input, notification, Select, Spin } from "antd";
 import type { NotificationPlacement } from "antd/es/notification/interface";
 import { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
-import { fetchAllCategories } from "../../entities/categories/api";
-import { api } from "../../shared/api";
+import { AdService } from "../../entities/ads/api";
+import { getItemById } from "../../entities/ads/model/asyncThunks";
+import { getAllCategories } from "../../entities/categories/model/asyncThunks";
+import type { AppDispatch, RootState } from "../../shared/lib/store";
 import type {
-	Ad,
 	AutoItemParams,
 	Category,
 	ElectronicsItemParams,
@@ -17,11 +19,11 @@ import classes from "./EditAd.module.css";
 import { RenderParams } from "./components";
 
 export type FormType = {
-	title: string;
-	description: string | undefined;
-	price: number;
-	category: Category;
-	params: AutoItemParams | RealEstateItemParams | ElectronicsItemParams;
+	title?: string;
+	description?: string;
+	price?: number;
+	category?: Category;
+	params?: AutoItemParams | RealEstateItemParams | ElectronicsItemParams;
 };
 
 const { TextArea } = Input;
@@ -30,13 +32,16 @@ export default function EditAd() {
 	const location = useLocation();
 	const { id } = useParams();
 	const navigate = useNavigate();
-	const [ad, setAd] = useState<Ad | null>(null);
-	const [allCategories, setAllCategories] = useState<Category[] | null>(null);
 	const [form, setForm] = useState<FormType | null>(null);
-	const [error, setError] = useState<string | null>(null);
+
+	const { item, loading, error } = useSelector((state: RootState) => state.currAd);
+	const { categories, loadingCategories, errorCategories } = useSelector(
+		(state: RootState) => state.categories
+	);
+	const dispatch = useDispatch<AppDispatch>();
 
 	const [notifApi, contextHolder] = notification.useNotification();
-
+	// !!! форму в фичи
 	const openNotification = (placement: NotificationPlacement) => {
 		notifApi.success({
 			title: `Уведомление о статусе объявления`,
@@ -52,59 +57,79 @@ export default function EditAd() {
 	};
 
 	useEffect(() => {
-		const fetchData = async () => {
-			try {
-				let adData: Ad;
+		dispatch(getAllCategories());
+		if (!location.state?.item) {
+			dispatch(getItemById(Number(id)));
+		}
+	}, [id, location.state, dispatch]);
 
-				const categories = await fetchAllCategories();
+	useEffect(() => {
+		if (location.state?.item) {
+			const ad = location.state.item;
 
-				if (location.state?.ad) {
-					adData = location.state.ad;
-				} else {
-					const adResponse = await api.get(`/items/${id}`);
-					adData = adResponse.data.ad;
-				}
+			setForm({
+				title: ad.title,
+				price: ad.price,
+				description: ad.description,
+				category: ad.category,
+				params: ad.params,
+			});
+			return;
+		}
 
-				setAd(adData);
-				setForm({
-					title: adData.title,
-					price: adData.price,
-					description: adData.description,
-					category: adData.category,
-					params: adData.params,
-				});
-				setAllCategories(categories);
-			} catch (error) {
-				console.error("Ошибка получения продукта с бэкенда:", error);
-			}
-		};
-
-		fetchData();
-	}, [location.state, id]);
+		if (item) {
+			setForm({
+				title: item.title,
+				price: item.price,
+				description: item.description,
+				category: item.category,
+				params: item.params,
+			});
+		}
+	}, [item, location.state]);
 
 	const handleUpdateAd = async () => {
-		const response = await api.put(`/items/${id}`, {
-			categoryId: form?.category.id,
-			title: form?.title,
-			description: form?.description,
-			price: form?.price,
-			params: form?.params,
-		});
+		if (!form) return;
 
-		if (response.status === 200) {
-			openNotification("top");
-			setTimeout(() => {
-				navigate(`/ads/${id}`);
-			}, 7000);
-		} else {
-			setError(response.data.message);
+		if (!form.title || !form.price || !form.category) {
+			notifApi.error({
+				message: "Ошибка",
+				description: "Заполните обязательные поля",
+			});
+			return;
+		}
+		try {
+			const response = await AdService.updateAd({
+				id: item?.id,
+				categoryId: form.category.id,
+				title: form.title,
+				description: form.description,
+				price: form.price,
+				params: form.params,
+			});
+
+			if (response.status === 200) {
+				openNotification("top");
+
+				setTimeout(() => {
+					navigate(`/ads/${id}`);
+				}, 2000);
+			}
+		} catch (error) {
+			notifApi.error({
+				message: "Ошибка",
+				description: "Не удалось обновить объявление",
+			});
 		}
 	};
 
-	if (error) {
-		return <div>{error}</div>;
+	if (error || errorCategories) {
+		return <Alert title={error} type="error" showIcon />;
 	}
-	if (!ad || !allCategories) return <div>Loading...</div>;
+
+	if (loading || loadingCategories) {
+		return <Spin className={classes.spin} spinning={loading} />;
+	}
 
 	return (
 		<>
@@ -118,7 +143,7 @@ export default function EditAd() {
 						status={form?.category?.slug ? undefined : "warning"}
 						value={form?.category?.slug}
 						onChange={slug => {
-							const selectedCategory = allCategories.find(c => c.slug === slug);
+							const selectedCategory = categories.find(c => c.slug === slug);
 
 							setForm(prev =>
 								prev && selectedCategory
@@ -127,7 +152,7 @@ export default function EditAd() {
 							);
 						}}
 						options={[
-							...allCategories.map(category => {
+							...categories.map(category => {
 								return { value: category.slug, label: category.name };
 							}),
 						]}
