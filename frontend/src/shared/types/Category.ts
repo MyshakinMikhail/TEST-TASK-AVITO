@@ -1,11 +1,7 @@
 export type Category = {
 	id: number;
-	name: CategoryNames;
-	slug: CategorySlugs;
+	name: string;
+	slug: string;
 	createdAt: string;
 	updatedAt: string;
 };
-
-export type CategorySlugs = "auto" | "real_estate" | "electronics";
-
-export type CategoryNames = "Авто" | "Недвижимость" | "Электроника";

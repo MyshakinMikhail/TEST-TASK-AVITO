@@ -4,10 +4,9 @@ import express from "express";
 import { connectDB } from "./db";
 import "./models";
 import router from "./routers";
-import seeders from "./seeders";
 
 dotenv.config();
-const PORT = process.env.SERVER_PORT || 3001;
+const PORT = process.env.SERVER_PORT || 5000;
 
 const app = express();
 
@@ -28,7 +27,7 @@ const start = async () => {
 		await connectDB();
 		// await createDB();
 		// await clearAndCreateDB();
-		await seeders.clearAndCreateAllData();
+		// await seeders.clearAndCreateAllData();
 
 		app.listen(PORT, () => {
 			console.log(`🚀 Server is running on port ${PORT}`);

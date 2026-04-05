@@ -6,12 +6,11 @@ import { getAllItems } from "../../entities/ads/model/asyncThunks";
 import { AdsList } from "../../entities/ads/ui";
 import type { AppDispatch, RootState } from "../../shared/lib/store";
 import { getDeclension } from "../../shared/lib/utils";
-import type { CategorySlugs } from "../../shared/types";
 import classes from "./Ads.module.css";
 import { Filtets } from "./components";
 
 export type FiltersType = {
-	categories: CategorySlugs[];
+	categories: string[];
 };
 
 const { Search } = Input;
