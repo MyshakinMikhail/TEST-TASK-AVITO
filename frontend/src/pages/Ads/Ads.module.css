@@ -38,11 +38,16 @@
 	display: flex;
 	justify-content: center;
 	align-items: center;
+	min-width: 250px;
 
 	border-radius: 8px;
 
 	padding: 4px;
 	background-color: var(--bg);
+}
+
+.filtetsSelect {
+	min-width: 250px;
 }
 
 .items {

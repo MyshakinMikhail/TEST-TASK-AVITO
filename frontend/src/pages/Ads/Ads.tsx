@@ -86,6 +86,7 @@ export default function Ads() {
 							{ value: "price_ASC", label: "По цене (сначала дешевые)" },
 							{ value: "price_DESC", label: "По цене (сначала дорогие)" },
 						]}
+						className={classes.filtetsSelect}
 					/>
 				</div>
 			</div>
